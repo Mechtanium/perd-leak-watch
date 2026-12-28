@@ -1,0 +1,19 @@
+# PERD's build and Store settings for this workflow.
+# Guide: https://perd.app/docs/workflows/publishing/#compute-class-perdtoml
+
+[compute]
+# small is 2 vCPU and 8 GiB. The method is band arithmetic and image labelling
+# with numpy and scipy and needs no GPU. Measured on the session machine,
+# methane_plume takes 0.05 s on the synthetic scene of 160 by 160 pixels and
+# 34 s on a file of 1,000 by 1,000 pixels, the largest it accepts, of which
+# 2 s go to reading the file. The operation itself peaks at 114 MB of traced
+# memory on that file, within a Python process of about 730 MB that includes
+# the local copy of the test file. rate_study takes 1.4 s for 80 scenes.
+class = "small"
+
+[workflow]
+summary = "Methane plume detection in Sentinel-2 bands 11 and 12 with the multi-pass and single-pass retrievals, emission rates by integrated mass enhancement with wind ranges, and attribution of detections to facilities, on synthetic scenes or the user's band grids."
+tags = ["oil-and-gas", "methane", "emissions", "sentinel-2", "remote-sensing", "leak-detection", "attribution"]
+category = "Emissions"
+license = "MIT"
+homepage = "https://github.com/Mechtanium/perd-leak-watch"

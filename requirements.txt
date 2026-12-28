@@ -1,0 +1,9 @@
+# The workflow's own Python dependencies. The build installs perd-worker
+# itself, so it is not listed here. fastapi and httpx serve the tests of the
+# original's OGC API service in tests/test_leakwatch.py.
+numpy==2.4.1
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.10.0
+fastapi==0.169.1
+httpx==0.29.0
